@@ -1,0 +1,24 @@
+# ---- Unreal Engine generated ----
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+*.VC.db
+*.opensdf
+*.opendb
+*.sdf
+
+# ---- IDE ----
+.vs/
+.idea/
+.vscode/
+*.sln
+*.suo
+*.xcodeproj
+*.xcworkspace
+*.code-workspace
+
+# ---- OS ----
+Thumbs.db
+.DS_Store

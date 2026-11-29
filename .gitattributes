@@ -1,0 +1,14 @@
+# Unreal binary assets: no text diff / merge, keep bytes as-is
+*.uasset binary
+*.umap binary
+*.ubulk binary
+*.uexp binary
+*.upk binary
+
+# Text files normalised to LF in the repo
+*.h text eol=lf
+*.cpp text eol=lf
+*.cs text eol=lf
+*.ini text eol=lf
+*.md text eol=lf
+*.json text eol=lf
