@@ -1,13 +1,16 @@
 {
 	"FileVersion": 3,
-	"EngineAssociation": "5.7",
+	"EngineAssociation": "{47C7FFAE-47B2-0CCD-C50A-DD8EF0417373}",
 	"Category": "",
 	"Description": "",
 	"Modules": [
 		{
 			"Name": "Aura_new",
 			"Type": "Runtime",
-			"LoadingPhase": "Default"
+			"LoadingPhase": "Default",
+			"AdditionalDependencies": [
+				"Engine"
+			]
 		}
 	],
 	"Plugins": [
