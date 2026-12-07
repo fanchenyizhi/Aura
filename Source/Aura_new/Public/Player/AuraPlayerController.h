@@ -6,6 +6,7 @@
 #include "GameFramework/PlayerController.h"
 #include "AuraPlayerController.generated.h"
 
+class IHightLightInterface;
 struct FInputActionValue;
 class UInputAction;
 class UInputMappingContext;
@@ -18,9 +19,11 @@ class AURA_NEW_API AAuraPlayerController : public APlayerController
 	GENERATED_BODY()
 public:
 	AAuraPlayerController();
+    virtual void PlayerTick(float DeltaTime) override;
 protected:
 	virtual  void BeginPlay() override;
 	virtual  void SetupInputComponent() override;
+	
 private:
 	UPROPERTY(EditAnywhere,Category="Input")
 	TObjectPtr<UInputMappingContext> AuraInputContext;
@@ -28,4 +31,8 @@ private:
 	TObjectPtr<UInputAction> MoveAction;
 	
 	void Move(const FInputActionValue& inputactionvalue);
+	
+	void TraceCursor();
+	IHightLightInterface* PreActor;
+	IHightLightInterface* ThisActor;
 };

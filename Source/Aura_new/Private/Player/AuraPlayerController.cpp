@@ -5,11 +5,19 @@
 
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
+#include "Interface/HightLightInterface.h"
 
 AAuraPlayerController::AAuraPlayerController()
 {
 	bReplicates = true;
 }
+
+void AAuraPlayerController::PlayerTick(float DeltaTime)
+{
+	Super::PlayerTick(DeltaTime);
+	TraceCursor();
+}
+
 
 void AAuraPlayerController::BeginPlay()
 {
@@ -36,6 +44,51 @@ void AAuraPlayerController::SetupInputComponent()
 	
 }
 
+void AAuraPlayerController::TraceCursor()
+{
+	FHitResult HitResult;
+	GetHitResultUnderCursor(ECC_Visibility,false,HitResult);
+	if (!HitResult.bBlockingHit)return;
+	PreActor=ThisActor;
+	ThisActor=Cast<IHightLightInterface>(HitResult.GetActor());
+	/*
+	 * 多种情况
+	 * 1.Pre为空，this为空
+	 * 不做逻辑
+	 * 2.Pre为空，this有对象
+	 * 该对象高亮
+	 * 3.Pre有对象，this为空
+	 * 该对象取消高亮
+	 * 4.Pre有对象，this也有对象，对象不同
+	 * pre取消高亮
+	 * this高亮
+	 * 5.Pre有对象，this也有对象，对象相同
+	 * 不做逻辑
+	 */
+	if (PreActor==nullptr)
+	{
+		if (ThisActor!=nullptr)
+		{
+			ThisActor->HightLight();
+		}
+	}
+	else
+	{
+		if (ThisActor==nullptr)
+		{
+			PreActor->CancelHightLight();
+		}
+		else
+		{
+			if (PreActor!=ThisActor)
+			{
+				PreActor->CancelHightLight();
+				ThisActor->HightLight();
+			}
+		}
+	}
+}
+
 void AAuraPlayerController::Move(const FInputActionValue& inputactionvalue)
 {
 	const FVector2D InputAxisVector=inputactionvalue.Get<FVector2D>();
@@ -52,5 +105,7 @@ void AAuraPlayerController::Move(const FInputActionValue& inputactionvalue)
 		ControlledPawn->AddMovementInput(RightDirection,InputAxisVector.X);
 	}
 }
+
+
 
 
