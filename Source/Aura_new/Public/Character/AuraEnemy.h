@@ -14,7 +14,11 @@ UCLASS()
 class AURA_NEW_API AAuraEnemy : public AAuraCharacterBase,public IHightLightInterface
 {
 	GENERATED_BODY()
+	
 public:
 	virtual void HightLight() override;
 	virtual void CancelHightLight() override;
+	AAuraEnemy();
+protected:
+	virtual void BeginPlay() override;
 };

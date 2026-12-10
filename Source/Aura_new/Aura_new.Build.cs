@@ -16,15 +16,18 @@ public class Aura_new : ModuleRules
 			"EnhancedInput",
 			// Gameplay Ability System
 			"GameplayAbilities",
-			"GameplayTags",
-			"GameplayTasks",
 			// UI (Widget Blueprint C++ base classes / Slate)
 			"UMG",
 			"Slate",
 			"SlateCore"
 		});
 
-		PrivateDependencyModuleNames.AddRange(new string[] {  });
+		PrivateDependencyModuleNames.AddRange(new string[]
+		{
+			"GameplayAbilities",
+			"GameplayTags",
+			"GameplayTasks",
+		});
 
 		// Uncomment if you are using Slate UI
 		// PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore" });

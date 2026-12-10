@@ -3,8 +3,25 @@
 
 #include "Character/AuraEnemy.h"
 
+#include "AbilitySystems/AuraAbilitySystemComponent.h"
+#include "AbilitySystems/AuraAttributeSet.h"
 #include "Aura_new/Aura_new.h"
 
+
+AAuraEnemy::AAuraEnemy()
+{
+	AbilitySystemComponent=CreateDefaultSubobject<UAuraAbilitySystemComponent>("AbilitySystemComponent");
+	AbilitySystemComponent->SetIsReplicated(true);
+	AbilitySystemComponent->SetReplicationMode(EGameplayEffectReplicationMode::Minimal);
+	
+	AttributeSet=CreateDefaultSubobject<UAuraAttributeSet>("AttributeSet");
+}
+
+void AAuraEnemy::BeginPlay()
+{
+	Super::BeginPlay();
+	AbilitySystemComponent->InitAbilityActorInfo(this,this);
+}
 
 void AAuraEnemy::HightLight()
 {
