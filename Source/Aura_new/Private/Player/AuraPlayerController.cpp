@@ -23,7 +23,8 @@ void AAuraPlayerController::BeginPlay()
 {
 	Super::BeginPlay();
 	UEnhancedInputLocalPlayerSubsystem*	subsystem=ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer());
-	check( subsystem );
+	//多人游戏其他玩家的组件会为空，不能用断言
+	if (subsystem!=nullptr)
 	subsystem->AddMappingContext(AuraInputContext,0);
 	
 	bShowMouseCursor=true;

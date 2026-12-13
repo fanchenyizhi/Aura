@@ -5,7 +5,9 @@
 
 #include "AbilitySystemComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Player/AuraPlayerController.h"
 #include "Player/AuraPlayerState.h"
+#include "UI/AuraHUD.h"
 
 AAuraCharacter::AAuraCharacter()
 {
@@ -24,6 +26,7 @@ void AAuraCharacter::PossessedBy(AController* NewController)
 	Super::PossessedBy(NewController);
 	//初始化ASC的挂载
 	InitActorInfo();
+	
 }
 
 void AAuraCharacter::OnRep_PlayerState()
@@ -31,6 +34,7 @@ void AAuraCharacter::OnRep_PlayerState()
 	Super::OnRep_PlayerState();
 	//初始化ASC的挂载
 	InitActorInfo();
+	
 }
 
 void AAuraCharacter::InitActorInfo()
@@ -40,4 +44,14 @@ void AAuraCharacter::InitActorInfo()
 	AuraPlayerState->GetAbilitySystemComponent()->InitAbilityActorInfo(AuraPlayerState,this);
 	AbilitySystemComponent=AuraPlayerState->GetAbilitySystemComponent();
 	AttributeSet=AuraPlayerState->GetAbilitySet();
+	
+	AAuraPlayerController* AuraPlayerController= Cast<AAuraPlayerController>(GetController());
+	if (AuraPlayerController!=nullptr)
+	{
+		AAuraHUD* AuraHUD=Cast<AAuraHUD>(AuraPlayerController->GetHUD());
+		if (AuraHUD!=nullptr)
+		{
+			AuraHUD->InitOverlay(AuraPlayerController,AuraPlayerState,AbilitySystemComponent,AttributeSet);
+		}
+	}
 }

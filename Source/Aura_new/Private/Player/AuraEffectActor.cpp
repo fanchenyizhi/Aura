@@ -27,6 +27,7 @@ void AAuraEffectActor::OnOverlap(UPrimitiveComponent* OverlappedComponent, AActo
 		const UAuraAttributeSet*AuraAttributeSet= Cast<UAuraAttributeSet>(ASCInterface->GetAbilitySystemComponent()->GetAttributeSet(UAuraAttributeSet::StaticClass()));
 		UAuraAttributeSet* MutiableAuraAttributeSet=const_cast<UAuraAttributeSet*>(AuraAttributeSet);
 		MutiableAuraAttributeSet->SetHealth(MutiableAuraAttributeSet->GetHealth()+25.f);
+		MutiableAuraAttributeSet->SetMana(AuraAttributeSet->GetMana()-25.f);
 		Destroy();
 	}
 }
