@@ -3,10 +3,27 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "ActiveGameplayEffectHandle.h"
 #include "GameFramework/Actor.h"
 #include "AuraEffectActor.generated.h"
 
+class UAbilitySystemComponent;
+class UGameplayEffect;
 class USphereComponent;
+
+UENUM(BlueprintType)
+enum class EEffectApplicationType :uint8
+{
+	DontApply,
+	ApplyOnOverlap,
+	ApplyOnEndOverlap,
+};
+UENUM(BlueprintType)
+enum class EEffectRemoveType :uint8
+{
+	DontRemove,
+	RemoveOnEndOverlap,
+};
 
 UCLASS()
 class AURA_NEW_API AAuraEffectActor : public AActor
@@ -15,18 +32,37 @@ class AURA_NEW_API AAuraEffectActor : public AActor
 	
 public:	
 	AAuraEffectActor();
-    UFUNCTION()
-	virtual  void OnOverlap( UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult & SweepResult);
-    UFUNCTION()
-    virtual  void EndOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex);
+    
 protected:
 
 	virtual void BeginPlay() override;
 	
+	UFUNCTION(BlueprintCallable)
+	void ApplyEffectToTarget(AActor* TargetActor,TSubclassOf<UGameplayEffect> GameEffectClass);
+	
+	UFUNCTION(BlueprintCallable)
+	void OnOverlap(AActor* OtherActor);
+	
+	UFUNCTION(BlueprintCallable)
+	void OnEndOverlap(AActor* OtherActor);
+	
+	UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Applied Effect")
+	TSubclassOf<UGameplayEffect> InstantGampalyEffectClass;
+	UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Applied Effect")
+	EEffectApplicationType InstantGampalyApplicationType=EEffectApplicationType::DontApply;
+	
+	UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Applied Effect")
+	TSubclassOf<UGameplayEffect> DurationGampalyEffectClass;
+	UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Applied Effect")
+	EEffectApplicationType DurationGampalyApplicationType=EEffectApplicationType::DontApply;
+	
+	UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Applied Effect")
+	TSubclassOf<UGameplayEffect> InfiniteGampalyEffectClass;
+	UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Applied Effect")
+	EEffectApplicationType InfiniteGampalyApplicationType=EEffectApplicationType::DontApply;
+	UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Applied Effect")
+	EEffectRemoveType EffectRemoveType=EEffectRemoveType::DontRemove;
 private:
-	UPROPERTY(VisibleAnywhere)
-	TObjectPtr<USphereComponent> Sphere;
-	UPROPERTY(VisibleAnywhere)
-	TObjectPtr<UStaticMeshComponent> StaticMesh;
+	TMap<FActiveGameplayEffectHandle,UAbilitySystemComponent*> InfiniteGameEffectMap;
 
 };
