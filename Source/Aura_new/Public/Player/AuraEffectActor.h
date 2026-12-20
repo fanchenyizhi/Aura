@@ -62,6 +62,8 @@ protected:
 	EEffectApplicationType InfiniteGampalyApplicationType=EEffectApplicationType::DontApply;
 	UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Applied Effect")
 	EEffectRemoveType EffectRemoveType=EEffectRemoveType::DontRemove;
+	UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Applied Effect")
+	float ActorLevel=1.0f;
 private:
 	TMap<FActiveGameplayEffectHandle,UAbilitySystemComponent*> InfiniteGameEffectMap;
 

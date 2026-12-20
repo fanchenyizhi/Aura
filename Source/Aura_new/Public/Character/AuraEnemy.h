@@ -21,4 +21,5 @@ public:
 	AAuraEnemy();
 protected:
 	virtual void BeginPlay() override;
+	virtual  void InitActorInfo() override; 
 };

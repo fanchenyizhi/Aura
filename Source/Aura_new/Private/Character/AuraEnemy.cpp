@@ -20,7 +20,13 @@ AAuraEnemy::AAuraEnemy()
 void AAuraEnemy::BeginPlay()
 {
 	Super::BeginPlay();
+	InitActorInfo();
+}
+
+void AAuraEnemy::InitActorInfo()
+{
 	AbilitySystemComponent->InitAbilityActorInfo(this,this);
+	Cast<UAuraAbilitySystemComponent>(AbilitySystemComponent)->ActorInfoSet();
 }
 
 void AAuraEnemy::HightLight()

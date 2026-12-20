@@ -7,6 +7,32 @@
 #include "AttributeSet.h"
 #include "AuraAttributeSet.generated.h"
 
+USTRUCT(BlueprintType)
+struct FEffectProperties
+{
+	GENERATED_BODY()
+	//source 是效果来源对象
+	//target 是效果作用对象
+	UPROPERTY()
+	const UAbilitySystemComponent* SourceASC=nullptr;
+	UPROPERTY()
+	const UAbilitySystemComponent* TargetASC=nullptr;
+	UPROPERTY()
+	const AActor* SourceAvatarActor=nullptr;
+	UPROPERTY()
+	const AActor* TargetAvatarActor=nullptr;
+	UPROPERTY()
+	const AController* SourceController=nullptr;
+	UPROPERTY()
+	const AController* TargetController=nullptr;
+	UPROPERTY()
+	const ACharacter* SourceCharacter=nullptr;
+	UPROPERTY()
+	const ACharacter* TargetCharacter=nullptr;
+	FGameplayEffectContextHandle EffectContext;
+	FEffectProperties(){}
+
+};
 /**
  * 
  */
@@ -16,7 +42,10 @@ class AURA_NEW_API UAuraAttributeSet : public UAttributeSet
 	GENERATED_BODY()
 public:
 	UAuraAttributeSet();
+	
 	virtual void GetLifetimeReplicatedProps(TArray<class FLifetimeProperty>& OutLifetimeProps) const override;
+	virtual void PreAttributeChange(const FGameplayAttribute& Attribute, float& NewValue) override;
+	virtual void PostGameplayEffectExecute(const struct FGameplayEffectModCallbackData& Data) override;
 	
 	UPROPERTY(BlueprintReadOnly,ReplicatedUsing=OnRep_Health,Category="Vital Attributes")
 	FGameplayAttributeData Health;
@@ -42,4 +71,6 @@ private:
 	void OnRep_Mana(const FGameplayAttributeData& OldMana) const;
 	UFUNCTION()
 	void OnRep_MaxMana(const FGameplayAttributeData& OldMaxMana) const;
+	
+	FEffectProperties GetEffectProperties(const struct FGameplayEffectModCallbackData& Data,FEffectProperties& EffectProperties) const;
 };

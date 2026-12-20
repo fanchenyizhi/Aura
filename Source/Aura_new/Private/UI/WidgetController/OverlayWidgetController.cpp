@@ -3,6 +3,8 @@
 
 #include "UI/WidgetController/OverlayWidgetController.h"
 
+#include "GameplayTagsManager.h"
+#include "AbilitySystems/AuraAbilitySystemComponent.h"
 #include "AbilitySystems/AuraAttributeSet.h"
 
 void UOverlayWidgetController::BroadCastInitionVal()
@@ -25,6 +27,19 @@ void UOverlayWidgetController::BindCallBackToDependencies()
 .AddUObject(this,&UOverlayWidgetController::ManaChanged);
 	AbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(AuraAttributeSet->GetMaxManaAttribute())
 .AddUObject(this,&UOverlayWidgetController::MaxManaChanged);
+	Cast<UAuraAbilitySystemComponent>(AbilitySystemComponent)->EffectAssetTags.AddLambda([this] (const FGameplayTagContainer& TagContainer)
+	{
+		for (auto& Tag : TagContainer)
+		{
+			FGameplayTag GameplayTag= FGameplayTag::RequestGameplayTag(FName("Message"));
+			//深tag（子）比较浅tag（父），同父亲tag一致为true
+			if (Tag.MatchesTag(GameplayTag))
+			{
+				FUIWidgetRow* UIWidgetRow=GetDataTableRowByTag<FUIWidgetRow>(MessageWidgetDataTable,Tag);
+				MessageWidgetRowDelegate.Broadcast(*UIWidgetRow);
+			}
+		}
+	});
 }
 
 void UOverlayWidgetController::HealthChanged(const FOnAttributeChangeData& Delegate) const
@@ -45,4 +60,10 @@ void UOverlayWidgetController::MaxHealthChanged(const FOnAttributeChangeData& De
  void UOverlayWidgetController::MaxManaChanged(const FOnAttributeChangeData& Delegate) const
 {
 	OnMaxManaChanged.Broadcast(Delegate.NewValue);
+}
+
+template <typename T>
+T* UOverlayWidgetController::GetDataTableRowByTag(UDataTable* DataTable, const FGameplayTag& Tag)
+{
+	return DataTable->FindRow<T>(Tag.GetTagName(),TEXT(""));
 }
