@@ -20,13 +20,25 @@ void UOverlayWidgetController::BindCallBackToDependencies()
 {
 	const UAuraAttributeSet* AuraAttributeSet= Cast<UAuraAttributeSet>(AttributeSet);
 	AbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(AuraAttributeSet->GetHealthAttribute())
-	.AddUObject(this,&UOverlayWidgetController::HealthChanged);
+	.AddLambda([this](const FOnAttributeChangeData& Delegate)
+	{
+		OnHealthChanged.Broadcast(Delegate.NewValue);
+	});
 	AbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(AuraAttributeSet->GetMaxHealthAttribute())
-    .AddUObject(this,&UOverlayWidgetController::MaxHealthChanged);
+	.AddLambda([this](const FOnAttributeChangeData& Delegate)
+	{
+		OnMaxHealthChanged.Broadcast(Delegate.NewValue);
+	});
 	AbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(AuraAttributeSet->GetManaAttribute())
-.AddUObject(this,&UOverlayWidgetController::ManaChanged);
+	.AddLambda([this](const FOnAttributeChangeData& Delegate)
+		{
+		OnManaChanged.Broadcast(Delegate.NewValue);
+		});
 	AbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(AuraAttributeSet->GetMaxManaAttribute())
-.AddUObject(this,&UOverlayWidgetController::MaxManaChanged);
+	.AddLambda([this](const FOnAttributeChangeData& Delegate)
+		{
+		OnMaxManaChanged.Broadcast(Delegate.NewValue);
+		});
 	Cast<UAuraAbilitySystemComponent>(AbilitySystemComponent)->EffectAssetTags.AddLambda([this] (const FGameplayTagContainer& TagContainer)
 	{
 		for (auto& Tag : TagContainer)
@@ -41,27 +53,6 @@ void UOverlayWidgetController::BindCallBackToDependencies()
 		}
 	});
 }
-
-void UOverlayWidgetController::HealthChanged(const FOnAttributeChangeData& Delegate) const
-{
-	OnHealthChanged.Broadcast(Delegate.NewValue);
-}
-
-void UOverlayWidgetController::MaxHealthChanged(const FOnAttributeChangeData& Delegate) const
-{
-	OnMaxHealthChanged.Broadcast(Delegate.NewValue);
-}
-
- void UOverlayWidgetController::ManaChanged(const FOnAttributeChangeData& Delegate) const
-{
-	OnManaChanged.Broadcast(Delegate.NewValue);
-}
-
- void UOverlayWidgetController::MaxManaChanged(const FOnAttributeChangeData& Delegate) const
-{
-	OnMaxManaChanged.Broadcast(Delegate.NewValue);
-}
-
 template <typename T>
 T* UOverlayWidgetController::GetDataTableRowByTag(UDataTable* DataTable, const FGameplayTag& Tag)
 {

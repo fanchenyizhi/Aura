@@ -6,9 +6,11 @@
 #include "AbilitySystemBlueprintLibrary.h"
 #include "AbilitySystemComponent.h"
 #include "GameplayEffect.h"
+#include "AbilitySystems/AuraAbilitySystemComponent.h"
+#include "AbilitySystems/AuraAttributeSet.h"
 
 
-AAuraEffectActor::AAuraEffectActor()
+  AAuraEffectActor::AAuraEffectActor()
 {
 
 	PrimaryActorTick.bCanEverTick = false;
