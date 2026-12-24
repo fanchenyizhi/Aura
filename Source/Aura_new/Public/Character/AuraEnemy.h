@@ -19,7 +19,10 @@ public:
 	virtual void HightLight() override;
 	virtual void CancelHightLight() override;
 	AAuraEnemy();
+	virtual int32 GetActorLevel() override;
 protected:
 	virtual void BeginPlay() override;
 	virtual  void InitActorInfo() override; 
+    UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Chracter Class Default")
+	int32 Level=1;
 };

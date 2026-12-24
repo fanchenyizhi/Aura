@@ -20,6 +20,8 @@ public:
 	AAuraCharacter();
 	virtual void PossessedBy(AController* NewController) override;
 	virtual void OnRep_PlayerState() override;
+	virtual int32 GetActorLevel() override;
 protected:
 	virtual  void InitActorInfo() override;
+	
 };

@@ -38,6 +38,13 @@ void AAuraCharacter::OnRep_PlayerState()
 	
 }
 
+int32 AAuraCharacter::GetActorLevel()
+{
+	AAuraPlayerState* AuraPlayerState=GetPlayerState<AAuraPlayerState>();
+	check(AuraPlayerState);
+	return AuraPlayerState->GetPlayerLevel();
+}
+
 void AAuraCharacter::InitActorInfo()
 {
 	 AAuraPlayerState* AuraPlayerState=GetPlayerState<AAuraPlayerState>();
@@ -56,4 +63,6 @@ void AAuraCharacter::InitActorInfo()
 			AuraHUD->InitOverlay(AuraPlayerController,AuraPlayerState,AbilitySystemComponent,AttributeSet);
 		}
 	}
+	
+	InitializeDefaultAttributes();
 }

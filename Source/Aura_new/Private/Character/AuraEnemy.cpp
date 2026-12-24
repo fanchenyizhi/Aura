@@ -17,6 +17,11 @@ AAuraEnemy::AAuraEnemy()
 	AttributeSet=CreateDefaultSubobject<UAuraAttributeSet>("AttributeSet");
 }
 
+int32 AAuraEnemy::GetActorLevel()
+{
+	return Level;
+}
+
 void AAuraEnemy::BeginPlay()
 {
 	Super::BeginPlay();
